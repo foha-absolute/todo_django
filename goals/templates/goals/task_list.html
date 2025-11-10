@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Мои задачи{% endblock %}
+{% block content %}
+<h1>Мои задачи</h1>
+
+<a class="btn" href="{% url 'task_create' %}">➕ Добавить задачу</a>
+
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Дедлайн</th>
+        <th>Статус</th>
+        <th>Действия</th>
+    </tr>
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.deadline|default:"—" }}</td>
+        <td>{% if task.is_done %}✅ Выполнено{% else %}❌ Не выполнено{% endif %}</td>
+        <td>
+            <a class="btn" href="{% url 'task_edit' task.pk %}">✏️</a>
+            <a class="btn" href="{% url 'task_delete' task.pk %}">🗑</a>
+            {% if not task.is_done %}
+            <a class="btn" href="{% url 'task_complete' task.pk %}">✔️ Выполнить</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Пока нет задач</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

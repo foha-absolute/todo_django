@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Задача{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>{{ view.object.title|default:"Новая задача" }}</h2>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+      {{ form.title.label_tag }}<br>
+      {{ form.title }}
+      {{ form.title.errors }}
+    </div>
+
+    <div>
+      {{ form.description.label_tag }}<br>
+      {{ form.description }}
+      {{ form.description.errors }}
+    </div>
+
+    <div>
+      {{ form.deadline.label_tag }}<br>
+      {{ form.deadline }}
+      {{ form.deadline.errors }}
+    </div>
+
+    {% comment %} <div>
+      {{ form.is_done.label_tag }} {{ form.is_done }}
+    </div> {% endcomment %}
+
+    <div style="margin-top:14px;">
+      <button class="btn" type="submit">💾 Сохранить</button>
+      <a class="btn btn-ghost" href="{% url 'task_list' %}">⬅ Назад</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
